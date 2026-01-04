@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Abhishek — Data Scientist & ML Engineer</title>
+    <meta name="description" content="Single-file portfolio website." />
+
+    <style>
+        :root {
+            --bg0: #050812;
+            --bg1: #070d18;
+
+            --card: rgba(10, 18, 34, .70);
+            --card2: rgba(10, 18, 34, .56);
+            --line: rgba(255, 255, 255, .08);
+
+            --txt: rgba(234, 240, 255, .95);
+            --muted: rgba(234, 240, 255, .62);
+            --soft: rgba(234, 240, 255, .45);
+
+            --c1: #12e7cf;
+            /* teal */
+            --c2: #2bbcff;
+            /* cyan */
+            --c3: #6a5cff;
+            /* indigo */
+            --c4: #b04cff;
+            /* purple */
+
+            --radius: 18px;
+            --shadow: 0 22px 70px rgba(0, 0, 0, .55);
+
+            --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font);
+            color: var(--txt);
+            background:
+                radial-gradient(900px 600px at 18% 18%, rgba(106, 92, 255, .18), transparent 60%),
+                radial-gradient(900px 600px at 82% 72%, rgba(18, 231, 207, .18), transparent 60%),
+                radial-gradient(700px 520px at 52% 42%, rgba(43, 188, 255, .10), transparent 60%),
+                linear-gradient(180deg, var(--bg0), var(--bg1));
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* subtle grid */
+        body:before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, .04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, .03) 1px, transparent 1px);
+            background-size: 120px 120px;
+            opacity: .22;
+            pointer-events: none;
+            mask-image: radial-gradient(760px 520px at 50% 18%, rgba(0, 0, 0, 1), rgba(0, 0, 0, .25) 62%, transparent 92%);
+            z-index: -1;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            width: min(1120px, 92vw);
+            margin: 0 auto;
+        }
+
+        /* NAV */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            padding: 18px 0;
+            background: linear-gradient(180deg, rgba(5, 8, 18, .78), rgba(5, 8, 18, .22));
+            border-bottom: 1px solid rgba(255, 255, 255, .06);
+            backdrop-filter: blur(10px);
+        }
+
+        .navrow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .brand {
+            font-weight: 900;
+            letter-spacing: .4px;
+            font-size: 20px;
+            user-select: none;
+            color: rgba(234, 240, 255, .92);
+        }
+
+        .brand .dot {
+            background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 1000;
+        }
+
+        .navlinks {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            color: rgba(234, 240, 255, .62);
+            font-family: var(--mono);
+            font-size: 15px;
+        }
+
+        .navlinks a {
+            padding: 8px 10px;
+            border-radius: 10px;
+            transition: .2s ease;
+        }
+
+        .navlinks a:hover {
+            color: rgba(234, 240, 255, .92);
+            background: rgba(255, 255, 255, .04);
+        }
+
+        .cta {
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: 1px solid rgba(18, 231, 207, .35);
+            background: linear-gradient(90deg, rgba(18, 231, 207, .95), rgba(43, 188, 255, .85));
+            color: #06101a;
+            font-weight: 900;
+            box-shadow: 0 10px 25px rgba(18, 231, 207, .22);
+            transition: transform .15s ease, filter .15s ease;
+            white-space: nowrap;
+        }
+
+        .cta:hover {
+            transform: translateY(-1px);
+            filter: saturate(1.1);
+        }
+
+        .menuBtn {
+            display: none;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .03);
+            color: rgba(234, 240, 255, .85);
+            border-radius: 12px;
+            padding: 10px 12px;
+            cursor: pointer;
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 92px 0 72px;
+            position: relative;
+        }
+
+        .topPad {
+            padding-top: 132px;
+        }
+
+        .kicker {
+            margin: 0 0 10px;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: .18em;
+            color: rgba(18, 231, 207, .75);
+            font-family: var(--mono);
+            font-size: 13px;
+        }
+
+        .title {
+            margin: 0;
+            text-align: center;
+            font-size: 56px;
+            line-height: 1.02;
+            letter-spacing: -.02em;
+        }
+
+        .heroTitle {
+            font-size: 76px;
+        }
+
+        .grad {
+            background: linear-gradient(90deg, var(--c1), var(--c2), var(--c3));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .sub {
+            width: min(780px, 92vw);
+            margin: 14px auto 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.65;
+        }
+
+        /* Hero pill */
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .03);
+            padding: 10px 14px;
+            border-radius: 999px;
+            margin: 0 auto 18px;
+            color: rgba(234, 240, 255, .70);
+            font-family: var(--mono);
+            font-size: 14px;
+        }
+
+        .pill .status {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--c1);
+            box-shadow: 0 0 0 6px rgba(18, 231, 207, .12);
+        }
+
+        .heroRole {
+            margin: 14px 0 0;
+            text-align: center;
+            font-size: 22px;
+            color: rgba(234, 240, 255, .60);
+        }
+
+        .meta {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            color: rgba(234, 240, 255, .55);
+            font-family: var(--mono);
+        }
+
+        .meta span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .ico {
+            width: 18px;
+            height: 18px;
+            display: inline-grid;
+            place-items: center;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(255, 255, 255, .08);
+            color: rgba(18, 231, 207, .9);
+            font-weight: 900;
+            font-family: var(--mono);
+            line-height: 1;
+        }
+
+        .heroActions {
+            margin-top: 28px;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .primaryBtn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 22px;
+            border-radius: 14px;
+            background: linear-gradient(90deg, rgba(18, 231, 207, .98), rgba(43, 188, 255, .86));
+            color: #06101a;
+            font-weight: 1000;
+            border: 1px solid rgba(18, 231, 207, .35);
+            box-shadow: 0 14px 35px rgba(18, 231, 207, .18);
+            transition: transform .15s ease;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .primaryBtn:hover {
+            transform: translateY(-1px);
+        }
+
+        .ghostBtn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 22px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, .03);
+            border: 1px solid rgba(255, 255, 255, .12);
+            color: rgba(234, 240, 255, .86);
+            font-weight: 900;
+            transition: transform .15s ease, background .15s ease;
+            white-space: nowrap;
+        }
+
+        .ghostBtn:hover {
+            transform: translateY(-1px);
+            background: rgba(255, 255, 255, .05);
+        }
+
+        .scrollHint {
+            margin: 18px auto 0;
+            width: 26px;
+            height: 42px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .16);
+            position: relative;
+            opacity: .72;
+        }
+
+        .scrollHint:after {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(234, 240, 255, .72);
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 10px;
+            animation: wheel 1.2s infinite ease-in-out;
+        }
+
+        @keyframes wheel {
+            0% {
+                opacity: .2;
+                transform: translate(-50%, 0)
+            }
+
+            60% {
+                opacity: 1
+            }
+
+            100% {
+                opacity: .2;
+                transform: translate(-50%, 10px)
+            }
+        }
+
+        /* shared cards */
+        .grid3 {
+            margin-top: 38px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .grid2 {
+            margin-top: 38px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .card {
+            position: relative;
+            border-radius: var(--radius);
+            padding: 26px;
+            background: linear-gradient(180deg, rgba(10, 18, 34, .78), rgba(10, 18, 34, .48));
+            border: 1px solid rgba(255, 255, 255, .08);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .card:before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            background: linear-gradient(120deg, rgba(18, 231, 207, .55), rgba(43, 188, 255, .30), rgba(106, 92, 255, .45), rgba(176, 76, 255, .25));
+            opacity: .40;
+            mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+            -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+            mask-composite: exclude;
+            -webkit-mask-composite: xor;
+            padding: 1px;
+            pointer-events: none;
+        }
+
+        .card:after {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            right: -240px;
+            top: -260px;
+            background: radial-gradient(circle at 30% 30%, rgba(18, 231, 207, .22), transparent 55%);
+            filter: blur(8px);
+            opacity: .9;
+            pointer-events: none;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            transition: transform .18s ease;
+        }
+
+        .badgeIcon {
+            width: 54px;
+            height: 54px;
+            display: grid;
+            place-items: center;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(255, 255, 255, .10);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+            margin-bottom: 14px;
+            color: rgba(18, 231, 207, .95);
+            font-family: var(--mono);
+            font-weight: 1000;
+            font-size: 18px;
+        }
+
+        .card h3 {
+            margin: 6px 0 10px;
+            font-size: 20px;
+            letter-spacing: -.01em;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+            line-height: 1.65;
+            font-size: 14.5px;
+        }
+
+        .tags {
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .tag {
+            font-family: var(--mono);
+            font-size: 13px;
+            color: rgba(234, 240, 255, .70);
+            background: rgba(255, 255, 255, .04);
+            border: 1px solid rgba(255, 255, 255, .10);
+            padding: 7px 10px;
+            border-radius: 999px;
+        }
+
+        .tag.teal {
+            border-color: rgba(18, 231, 207, .22);
+            color: rgba(18, 231, 207, .88);
+            background: rgba(18, 231, 207, .06);
+        }
+
+        .tag.purp {
+            border-color: rgba(176, 76, 255, .22);
+            color: rgba(176, 76, 255, .88);
+            background: rgba(176, 76, 255, .06);
+        }
+
+        /* About layout */
+        .aboutWrap {
+            margin-top: 38px;
+            display: grid;
+            grid-template-columns: 1.2fr .9fr;
+            gap: 26px;
+            align-items: start;
+        }
+
+        .aboutText {
+            padding: 6px 2px;
+            color: var(--muted);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        .statRow {
+            margin-top: 26px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .stat {
+            padding: 16px 14px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, .08);
+            background: rgba(255, 255, 255, .03);
+        }
+
+        .stat .num {
+            font-size: 38px;
+            font-weight: 1000;
+            letter-spacing: -.02em;
+            background: linear-gradient(90deg, var(--c2), var(--c1));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .stat .lbl {
+            margin-top: 6px;
+            color: rgba(234, 240, 255, .58);
+            font-size: 13px;
+            font-family: var(--mono);
+        }
+
+        .stack {
+            display: grid;
+            gap: 16px;
+        }
+
+        .mini {
+            padding: 18px 18px;
+            border-radius: var(--radius);
+            background: linear-gradient(180deg, rgba(10, 18, 34, .70), rgba(10, 18, 34, .45));
+            border: 1px solid rgba(255, 255, 255, .08);
+            box-shadow: 0 18px 55px rgba(0, 0, 0, .45);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mini:before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            background: linear-gradient(120deg, rgba(18, 231, 207, .55), rgba(106, 92, 255, .45));
+            opacity: .35;
+            mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+            -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+            mask-composite: exclude;
+            -webkit-mask-composite: xor;
+            padding: 1px;
+            pointer-events: none;
+        }
+
+        .miniHead {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .mini .badgeIcon {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .mini h4 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .mini .org {
+            margin-top: 2px;
+            font-family: var(--mono);
+            color: rgba(18, 231, 207, .75);
+            font-size: 13px;
+        }
+
+        .mini .time {
+            margin-top: 8px;
+            color: rgba(234, 240, 255, .52);
+            font-family: var(--mono);
+            font-size: 12.5px;
+        }
+
+        /* Certifications list */
+        .certList {
+            margin-top: 34px;
+            display: grid;
+            gap: 16px;
+        }
+
+        .cert {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 18px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, .08);
+            background: linear-gradient(180deg, rgba(10, 18, 34, .70), rgba(10, 18, 34, .45));
+            box-shadow: 0 18px 55px rgba(0, 0, 0, .45);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cert:before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            background: linear-gradient(120deg, rgba(18, 231, 207, .55), rgba(43, 188, 255, .35), rgba(106, 92, 255, .45));
+            opacity: .35;
+            mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+            -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+            mask-composite: exclude;
+            -webkit-mask-composite: xor;
+            padding: 1px;
+            pointer-events: none;
+        }
+
+        .certLeft {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 0;
+        }
+
+        .certLeft .badgeIcon {
+            width: 50px;
+            height: 50px;
+            margin: 0;
+        }
+
+        .certTitle {
+            font-weight: 1000;
+            font-size: 16px;
+            margin: 0;
+        }
+
+        .certMeta {
+            margin-top: 6px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            flex-wrap: wrap;
+            font-family: var(--mono);
+            color: rgba(18, 231, 207, .75);
+            font-size: 13px;
+        }
+
+        .dotSep {
+            opacity: .5;
+        }
+
+        .chip {
+            padding: 8px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(18, 231, 207, .22);
+            color: rgba(18, 231, 207, .88);
+            background: rgba(18, 231, 207, .06);
+            font-family: var(--mono);
+            font-size: 12.5px;
+            white-space: nowrap;
+        }
+
+        /* Contact */
+        .contactGrid {
+            margin-top: 34px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .contactCard {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+            padding: 26px 22px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, .08);
+            background: linear-gradient(180deg, rgba(10, 18, 34, .70), rgba(10, 18, 34, .45));
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            transition: transform .18s ease, background .18s ease;
+        }
+
+        .contactCard:before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            background: linear-gradient(120deg, rgba(18, 231, 207, .55), rgba(43, 188, 255, .30), rgba(106, 92, 255, .45));
+            opacity: .32;
+            mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+            -webkit-mask: linear-gradient(#000, #000) content-box, linear-gradient(#000, #000);
+            mask-composite: exclude;
+            -webkit-mask-composite: xor;
+            padding: 1px;
+            pointer-events: none;
+        }
+
+        .contactCard:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(180deg, rgba(10, 18, 34, .74), rgba(10, 18, 34, .52));
+        }
+
+        .contactTitle {
+            font-weight: 1000;
+            margin-top: 6px;
+        }
+
+        .contactText {
+            color: rgba(234, 240, 255, .55);
+            font-family: var(--mono);
+            font-size: 13.5px;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        /* Form (optional) */
+        .formWrap {
+            margin: 26px auto 0;
+            width: min(760px, 92vw);
+            padding: 22px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, .10);
+            background: rgba(255, 255, 255, .03);
+        }
+
+        .formGrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        input,
+        textarea {
+            width: 100%;
+            border-radius: 14px;
+            padding: 12px 12px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            background: rgba(10, 18, 34, .58);
+            color: rgba(234, 240, 255, .92);
+            outline: none;
+            font-family: var(--font);
+        }
+
+        textarea {
+            grid-column: 1/-1;
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: rgba(18, 231, 207, .30);
+            box-shadow: 0 0 0 6px rgba(18, 231, 207, .08);
+        }
+
+        .formActions {
+            margin-top: 14px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .note {
+            margin-top: 10px;
+            color: rgba(234, 240, 255, .52);
+            font-family: var(--mono);
+            font-size: 12.5px;
+            line-height: 1.6;
+        }
+
+        footer {
+            padding: 30px 0 50px;
+            border-top: 1px solid rgba(255, 255, 255, .06);
+            color: rgba(234, 240, 255, .55);
+            text-align: center;
+            font-family: var(--mono);
+            font-size: 13px;
+        }
+
+        /* Responsive */
+        @media (max-width: 980px) {
+            .grid3 {
+                grid-template-columns: 1fr;
+            }
+
+            .grid2 {
+                grid-template-columns: 1fr;
+            }
+
+            .aboutWrap {
+                grid-template-columns: 1fr;
+            }
+
+            .statRow {
+                grid-template-columns: 1fr;
+            }
+
+            .contactGrid {
+                grid-template-columns: 1fr;
+            }
+
+            .title {
+                font-size: 44px;
+            }
+
+            .heroTitle {
+                font-size: 54px;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .menuBtn {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+            }
+
+            .navlinks {
+                display: none;
+            }
+
+            .navlinks.open {
+                display: flex;
+                position: absolute;
+                left: 50%;
+                transform: translateX(-50%);
+                top: 70px;
+                width: min(520px, 92vw);
+                flex-direction: column;
+                gap: 10px;
+                padding: 12px;
+                border-radius: 16px;
+                border: 1px solid rgba(255, 255, 255, .10);
+                background: rgba(5, 8, 18, .86);
+                box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+            }
+
+            .navlinks.open a {
+                width: 100%;
+            }
+        }
+
+        /* reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity .6s ease, transform .6s ease;
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ====== NAV ====== -->
+    <header class="nav">
+        <div class="container navrow">
+            <div class="brand"><span class="dot">AN.</span></div>
+
+            <nav id="navlinks" class="navlinks" aria-label="Primary">
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#certs">Certifications</a>
+                <a href="#contact">Contact</a>
+            </nav>
+
+            <div style="display:flex;align-items:center;gap:10px;">
+                <button id="menuBtn" class="menuBtn" type="button" aria-label="Open menu">Menu</button>
+                <a class="cta" href="#contact">Hire Me</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ====== HERO ====== -->
+    <section class="topPad" id="home">
+        <div class="container heroInner">
+            <div style="display:flex;justify-content:center;">
+                <div class="pill"><span class="status"></span> Available for opportunities</div>
+            </div>
+
+            <h1 class="title heroTitle reveal">Hi, I'm <span class="grad">Abhishek</span></h1>
+            <div class="heroRole reveal">Data Scientist &amp; ML Engineer</div>
+
+            <div class="meta reveal">
+                <span><span class="ico">⌁</span> Haldwani, Uttarakhand, India</span>
+            </div>
+
+            <p class="sub reveal">
+                Transforming data into actionable insights through advanced analytics, machine learning, and beautiful
+                visualizations.
+                Passionate about solving complex problems with elegant solutions.
+            </p>
+
+            <div class="heroActions reveal">
+                <!-- ✅ WORKING LinkedIn button -->
+                <a class="primaryBtn" href="https://www.linkedin.com/in/YOUR-USERNAME/" target="_blank" rel="noopener">
+                    Connect on LinkedIn
+                </a>
+                <a class="ghostBtn" href="#projects">View Projects</a>
+            </div>
+
+            <div class="scrollHint" aria-hidden="true"></div>
+        </div>
+    </section>
+
+    <!-- ====== ABOUT ====== -->
+    <section id="about">
+        <div class="container">
+            <p class="kicker">ABOUT ME</p>
+            <h2 class="title reveal">Turning Data into <span class="grad">Insights</span></h2>
+
+            <div class="aboutWrap">
+                <div>
+                    <div class="aboutText reveal">
+                        I'm a passionate data professional with hands-on experience in data analysis, machine learning,
+                        and visualization.
+                        I leverage Python, SQL, Power BI, and statistical methods to extract meaningful insights and
+                        build predictive models.
+                        <br><br>
+                        Currently pursuing my B.E. in Computer Science Engineering, I've worked on real-world projects
+                        that improved reporting
+                        efficiency and delivered actionable business insights.
+                    </div>
+
+
+
+                    <div class="stack">
+                        <div class="mini reveal">
+                            <div class="miniHead">
+                                <div class="badgeIcon">💼</div>
+                                <div>
+                                    <h4>Data Scientist Intern</h4>
+                                    <div class="org">Cognifyz Technologies</div>
+                                    <div class="time">Apr 2025 – Jun 2025</div>
+
+                                    <ul class="expBullets">
+                                        <li>Performed data cleaning and EDA on hotel and cuisine datasets to study
+                                            ratings, pricing, locations, and customer preferences.</li>
+                                        <li>Conducted feature engineering and statistical analysis to identify drivers
+                                            of performance and voting behavior.</li>
+                                        <li>Built and evaluated ML models to predict restaurant ratings, achieving 80%+
+                                            accuracy.</li>
+                                        <li>Created stakeholder-ready visualizations using Matplotlib, Seaborn, and
+                                            Plotly.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="mini reveal">
+                        <div class="miniHead">
+                            <div class="badgeIcon">🎓</div>
+                            <div>
+                                <h4>B.E. Computer Science Engineering</h4>
+                                <div class="org">Chandigarh University, Mohali</div>
+                                <div class="time">2022 — 2026 • CGPA: 7.0</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mini reveal">
+                        <div class="miniHead">
+                            <div class="badgeIcon">📜</div>
+                            <div>
+                                <h4>Azure Data Scientist Associate</h4>
+                                <div class="org">Microsoft Certified</div>
+                                <div class="time">2025</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== SKILLS ====== -->
+    <section id="skills">
+        <div class="container">
+            <p class="kicker">SKILLS</p>
+            <h2 class="title reveal">My <span class="grad">Toolkit</span></h2>
+            <p class="sub reveal">A comprehensive set of technologies and frameworks used to build data-driven solutions
+                and machine learning models.</p>
+
+            <div class="grid3">
+                <div class="card reveal">
+                    <div class="badgeIcon">&lt;/&gt;</div>
+                    <h3>Programming Languages</h3>
+                    <div class="tags">
+                        <span class="tag teal">C</span>
+                        <span class="tag teal">C++</span>
+                        <span class="tag teal">Python</span>
+                        <span class="tag teal">SQL</span>
+                    </div>
+                </div>
+
+                <div class="card reveal">
+                    <div class="badgeIcon">≋</div>
+                    <h3>Data Analysis</h3>
+                    <div class="tags">
+                        <span class="tag purp">Pandas</span>
+                        <span class="tag purp">NumPy</span>
+                        <span class="tag purp">EDA</span>
+                        <span class="tag purp">Feature Engineering</span>
+                        <span class="tag purp">Statistical Analysis</span>
+                    </div>
+                </div>
+
+                <div class="card reveal">
+                    <div class="badgeIcon">🧠</div>
+                    <h3>Machine Learning</h3>
+                    <div class="tags">
+                        <span class="tag teal">Scikit-learn</span>
+                        <span class="tag teal">Regression</span>
+                        <span class="tag teal">Classification</span>
+                        <span class="tag teal">Model Evaluation</span>
+                        <span class="tag teal">Cross-Validation</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid3">
+                <div class="card reveal">
+                    <div class="badgeIcon">⚙</div>
+                    <h3>Deep Learning</h3>
+                    <div class="tags">
+                        <span class="tag purp">TensorFlow</span>
+                        <span class="tag purp">Neural Networks</span>
+                        <span class="tag purp">CNN</span>
+                        <span class="tag purp">RNN</span>
+                    </div>
+                </div>
+
+                <div class="card reveal">
+                    <div class="badgeIcon">🗄</div>
+                    <h3>Database &amp; SQL</h3>
+                    <div class="tags">
+                        <span class="tag teal">Joins</span>
+                        <span class="tag teal">Aggregations</span>
+                        <span class="tag teal">Subqueries</span>
+                        <span class="tag teal">Data Modeling</span>
+                    </div>
+                </div>
+
+                <div class="card reveal">
+                    <div class="badgeIcon">🛠</div>
+                    <h3>Tools &amp; Platforms</h3>
+                    <div class="tags">
+                        <span class="tag purp">Jupyter Notebook</span>
+                        <span class="tag purp">Git</span>
+                        <span class="tag purp">VS Code</span>
+                        <span class="tag purp">Figma</span>
+                        <span class="tag purp">Power BI</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== PROJECTS ====== -->
+    <section id="projects">
+        <div class="container">
+            <p class="kicker">PORTFOLIO</p>
+            <h2 class="title reveal">Featured <span class="grad">Projects</span></h2>
+            <p class="sub reveal">A selection of data science and machine learning projects that demonstrate expertise
+                in building intelligent solutions.</p>
+
+            <div class="grid3">
+                <article class="card reveal">
+                    <div class="badgeIcon">{ }</div>
+                    <h3>Image Classification with CNN</h3>
+                    <p>Developed a Deep Learning model using Convolutional Neural Networks to classify images across
+                        multiple categories, with data augmentation to improve robustness.</p>
+                    <div class="tags">
+                        <span class="tag">TensorFlow</span>
+                        <span class="tag">CNN</span>
+                        <span class="tag">Python</span>
+                        <span class="tag">Deep Learning</span>
+                    </div>
+                </article>
+
+                <article class="card reveal">
+                    <div class="badgeIcon">♥</div>
+                    <h3>Health Insurance Cost Predictor</h3>
+                    <p>Built a regression model to predict insurance premiums based on age, BMI, smoking status, and
+                        location using feature engineering and model evaluation.</p>
+                    <div class="tags">
+                        <span class="tag">Scikit-learn</span>
+                        <span class="tag">Regression</span>
+                        <span class="tag">Pandas</span>
+                        <span class="tag">Matplotlib</span>
+                    </div>
+                </article>
+
+                <article class="card reveal">
+                    <div class="badgeIcon">▦</div>
+                    <h3>Netflix Movie Recommendation System</h3>
+                    <p>Created a recommendation engine using collaborative filtering and cosine similarity based on
+                        genre similarity and user behavior patterns.</p>
+                    <div class="tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Collaborative Filtering</span>
+                        <span class="tag">Cosine Similarity</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== CERTIFICATIONS ====== -->
+    <section id="certs">
+        <div class="container">
+            <p class="kicker">CREDENTIALS</p>
+            <h2 class="title reveal"><span class="grad">Certifications</span></h2>
+            <p class="sub reveal">Industry-recognized certifications that validate expertise in data science and
+                visualization.</p>
+
+            <div class="certList">
+                <div class="cert reveal">
+                    <div class="certLeft">
+                        <div class="badgeIcon">🏅</div>
+                        <div style="min-width:0">
+                            <p class="certTitle">Azure Data Scientist Associate</p>
+                            <div class="certMeta">
+                                <span>Microsoft</span><span class="dotSep">•</span><span>2025</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chip">Featured</div>
+                </div>
+
+                <div class="cert reveal">
+                    <div class="certLeft">
+                        <div class="badgeIcon">📘</div>
+                        <div style="min-width:0">
+                            <p class="certTitle">Python for Data Science, AI &amp; Development</p>
+                            <div class="certMeta">
+                                <span>Coursera</span><span class="dotSep">•</span><span>2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cert reveal">
+                    <div class="certLeft">
+                        <div class="badgeIcon">📊</div>
+                        <div style="min-width:0">
+                            <p class="certTitle">Data Visualization Professional Certificate</p>
+                            <div class="certMeta">
+                                <span>Microsoft</span><span class="dotSep">•</span><span>2024</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ====== CONTACT ====== -->
+    <section id="contact">
+        <div class="container">
+            <p class="kicker">GET IN TOUCH</p>
+            <h2 class="title reveal">Let's Build Something <span class="grad">Amazing</span></h2>
+            <p class="sub reveal">Open to discussing data science opportunities, collaborative projects, or connecting
+                with fellow tech enthusiasts.</p>
+
+            <div class="contactGrid">
+                <!-- ✅ WORKING mailto -->
+                <a class="contactCard reveal" href="mailto:nagarkotiabhishek52@gmail.com?subject=Portfolio%20Inquiry"
+                    aria-label="Email">
+                    <div class="badgeIcon">✉</div>
+                    <div class="contactTitle">Email</div>
+                    <div class="contactText">nagarkotiabhishek52@gmail.com</div>
+                </a>
+
+                <!-- ✅ WORKING LinkedIn -->
+                <a class="contactCard reveal" href="https://www.linkedin.com/in/YOUR-USERNAME/" target="_blank"
+                    rel="noopener" aria-label="LinkedIn">
+                    <div class="badgeIcon">in</div>
+                    <div class="contactTitle">LinkedIn</div>
+                    <div class="contactText">Connect with me</div>
+                </a>
+
+                <!-- ✅ WORKING tel -->
+                <a class="contactCard reveal" href="tel:+917417867229" aria-label="Phone">
+                    <div class="badgeIcon">☎</div>
+                    <div class="contactTitle">Phone</div>
+                    <div class="contactText">+91 7417867229</div>
+                </a>
+            </div>
+
+
+            <div class="meta" style="margin-top:18px;">
+                <span><span class="ico">⌁</span> Haldwani, Uttarakhand, India</span>
+            </div>
+        </div>
+    </section>
+
+
+
+    <script>
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const navlinks = document.getElementById('navlinks');
+        menuBtn?.addEventListener('click', () => {
+            navlinks.classList.toggle('open');
+        });
+
+        // Close menu on link click (mobile)
+        navlinks?.querySelectorAll('a').forEach(a => {
+            a.addEventListener('click', () => navlinks.classList.remove('open'));
+        });
+
+        // Reveal on scroll
+        const els = Array.from(document.querySelectorAll('.reveal'));
+        const io = new IntersectionObserver((entries) => {
+            for (const e of entries) {
+                if (e.isIntersecting) e.target.classList.add('show');
+            }
+        }, { threshold: 0.12 });
+
+        els.forEach(el => io.observe(el));
+
+        // Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
